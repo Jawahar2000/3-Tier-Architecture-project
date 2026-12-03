@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <section class="card">
+            <h1>Customer Feedback</h1>
+            <p class="subtitle">We value your thoughts. Share your experience with us.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+                <label for="feedback">Your Feedback</label>
+                <textarea id="feedback" name="feedback" rows="5"
+                    placeholder="Write your feedback here..." required></textarea>
+
+                <button type="submit">Submit Feedback</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Recent Feedback</h2>
+
+            {% if records %}
+                {% for name, feedback in records %}
+                    <div class="record">
+                        <strong>{{ name }}</strong>
+                        <p>{{ feedback }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="subtitle">No feedback submitted yet.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
